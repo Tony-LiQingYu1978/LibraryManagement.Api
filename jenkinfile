@@ -1,5 +1,9 @@
 pipeline {
     agent any
+    environment {
+        DOTNET_CLI_HOME = "/tmp/DOTNET_CLI_HOME"
+        HOME = "/tmp/DOTNET_CLI_HOME" // Recommended if using tools like SonarQube or LibMan
+    }
 
     stages {
         stage('Build') {
