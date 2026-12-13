@@ -6,11 +6,6 @@ pipeline {
     }
 
     stages {
-        stage('Docker'){
-            steps{
-                sh 'docker build -t my-playwright .'
-            }
-        }
         stage('Build') {
             agent{
                 docker{
@@ -23,6 +18,7 @@ pipeline {
                     ls -al
                     dotnet --version
                     dotnet build LibraryManagement.Api.sln
+                    dotnet run LibraryManagement.UnitTest/Validators/Categories/CreateCategoryDtoValidatorTests.cs
                     ls -al
                 '''
             }
