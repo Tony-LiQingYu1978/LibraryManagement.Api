@@ -18,7 +18,8 @@ pipeline {
                     ls -al
                     dotnet --version
                     dotnet build LibraryManagement.Api.sln
-                    dotnet run LibraryManagement.UnitTest/Validators/Categories/CreateCategoryDtoValidatorTests.cs
+                    cd ../LibraryManagement.UnitTest
+                    dotnet test
                     ls -al
                 '''
             }
