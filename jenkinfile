@@ -18,7 +18,7 @@ pipeline {
                     ls -al
                     dotnet --version
                     dotnet build LibraryManagement.Api.sln
-                    cd ../LibraryManagement.UnitTest
+                    cd LibraryManagement.UnitTest
                     dotnet test
                     ls -al
                 '''
