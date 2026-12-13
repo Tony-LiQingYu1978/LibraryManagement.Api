@@ -20,6 +20,8 @@ pipeline {
                     dotnet build LibraryManagement.Api.sln
                     cd LibraryManagement.UnitTest
                     dotnet test
+                    cd ../LibraryManagement.IntegrationTests
+                    dotnet test
                     ls -al
                 '''
             }
