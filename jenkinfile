@@ -4,7 +4,7 @@ pipeline {
         DOTNET_CLI_HOME = "/tmp/DOTNET_CLI_HOME"
         HOME = "/tmp/DOTNET_CLI_HOME" // Recommended if using tools like SonarQube or LibMan
         AWS_DEFAULT_REGION='us-east-2'
-        PATH="/usr/local/bin:${env.PATH}"
+        AWS_DOCKER_REGISTRY='820075808331.dkr.ecr.us-east-2.amazonaws.com'
     }
 
     stages {
@@ -37,12 +37,16 @@ pipeline {
                 }
             }
             steps{
+                withCredentials([usernamePassword(credentialsId: 'my-aws', passwordVariable: 'AWS_SECRET_ACCESS_KEY', usernameVariable: 'AWS_ACCESS_KEY_ID')]) {
                 sh '''
                 yum update -y
                 yum install -y docker
                 docker --version
-                docker build -t myjenkinsapp .
+                docker build -t $AWS_DOCKER_REGISTRY/myjenkinsapp .
+                aws ecr get-login-password | docker login --username AWS --password-stdin $AWS_DOCKER_REGISTRY
+                docker push $AWS_DOCKER_REGISTRY/myjenkinsapp
                 '''
+                }
             }
         }
          stage('Deploy to AWS'){
