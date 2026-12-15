@@ -36,11 +36,10 @@ pipeline {
                     args "-u root -v /var/run/docker.sock:/var/run/docker.sock --entrypoint=''"
                 }
             }
-             tools {
-                dockerTool 'my-docker'
-            }
             steps{
                 sh '''
+                yum update -y
+                yum install -y docker
                 docker --version
                 docker build -t myjenkinsapp .
                 '''
